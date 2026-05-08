@@ -1,0 +1,1568 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LIKE FINANCE — Comprendre. Arbitrer. Transmettre.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,300..700,0..100&family=DM+Sans:wght@200;300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* Palette LIKE FINANCE — extraite de la Charte v4 */
+    --ivory: #F2F0EB;
+    --ivory-2: #E8E5DE;
+    --black: #111111;
+    --gray: #5A5854;
+    --lgray: #8A8780;
+
+    /* Accents */
+    --blue: #1A46C8;
+    --sky: #24AADD;
+    --green: #3DAA3D;
+    --orange: #F07820;
+    --pink: #EE2299;
+
+    /* Typographies (parti pris home, distinctes des supports print) */
+    --font-display: 'Fraunces', serif;
+    --font-body: 'DM Sans', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+    --font-logo: 'Fraunces', serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font-body);
+    background: var(--ivory);
+    color: var(--black);
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    font-weight: 300;
+  }
+  a { color: inherit; text-decoration: none; }
+  ::selection { background: var(--blue); color: var(--ivory); }
+
+  /* Bandeau supérieur */
+  .ribbon {
+    background: var(--black);
+    color: var(--ivory);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 8px 0;
+  }
+  .ribbon-inner {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 0 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .ribbon-inner .left { opacity: 0.85; }
+  .ribbon-inner .right { display: flex; gap: 24px; }
+  .ribbon-inner .right a { opacity: 0.75; transition: opacity 0.2s; }
+  .ribbon-inner .right a:hover { opacity: 1; }
+  .live-pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    color: var(--ivory);
+  }
+  .live-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--pink);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.7); }
+  }
+
+  /* Header */
+  header.site {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(242, 240, 235, 0.94);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--ivory-2);
+  }
+  .header-inner {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 22px 40px;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 60px;
+  }
+  .logo {
+    display: flex; align-items: baseline; gap: 0;
+    font-family: var(--font-logo);
+    font-size: 28px;
+    letter-spacing: -0.01em;
+    line-height: 1;
+  }
+  .logo .like { color: var(--black); font-weight: 600; }
+  .logo .dot { width: 6px; height: 6px; background: var(--pink); border-radius: 50%; margin: 0 8px 4px 8px; align-self: center; }
+  .logo .finance { color: var(--black); opacity: 0.45; font-weight: 600; }
+
+  nav.primary {
+    display: flex; gap: 28px; justify-content: center;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+  nav.primary a {
+    color: var(--gray);
+    position: relative;
+    transition: color 0.2s;
+  }
+  nav.primary a:hover, nav.primary a.active { color: var(--black); }
+  nav.primary a.active::after {
+    content: ''; position: absolute;
+    bottom: -8px; left: 0; right: 0;
+    height: 2px; background: var(--black);
+  }
+
+  .header-actions {
+    display: flex; align-items: center; gap: 18px;
+  }
+  .lang {
+    display: flex; gap: 2px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .lang a {
+    padding: 5px 9px;
+    color: var(--lgray);
+    border-radius: 3px;
+    transition: all 0.2s;
+  }
+  .lang a.active { background: var(--black); color: var(--ivory); }
+  .lang a:hover:not(.active) { color: var(--black); }
+
+  .btn-newsletter {
+    background: var(--black);
+    color: var(--ivory);
+    padding: 10px 20px;
+    border-radius: 100px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    transition: background 0.2s;
+  }
+  .btn-newsletter:hover { background: var(--blue); }
+
+  /* ==========================================
+     HERO — couverture éditoriale
+     ========================================== */
+  .hero {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 80px 40px 60px;
+    position: relative;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.45fr 1fr;
+    gap: 60px;
+    align-items: end;
+  }
+
+  .hero-meta {
+    display: flex; gap: 14px; align-items: center;
+    margin-bottom: 28px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gray);
+  }
+  .hero-meta .pillar {
+    background: var(--black);
+    color: var(--ivory);
+    padding: 4px 10px;
+    border-radius: 3px;
+    letter-spacing: 0.12em;
+  }
+  .hero-meta .sep { color: var(--lgray); }
+
+  h1.hero-title {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(56px, 7.4vw, 116px);
+    line-height: 0.94;
+    letter-spacing: -0.025em;
+    font-variation-settings: 'opsz' 144, 'SOFT' 30;
+    margin-bottom: 28px;
+  }
+  h1.hero-title em {
+    font-style: italic;
+    font-weight: 300;
+    color: var(--blue);
+    font-variation-settings: 'opsz' 144, 'SOFT' 100;
+  }
+  .hero-deck {
+    font-size: 19px;
+    line-height: 1.5;
+    color: var(--gray);
+    max-width: 560px;
+    margin-bottom: 36px;
+    font-weight: 300;
+  }
+  .hero-cta {
+    display: flex; gap: 14px; align-items: center;
+  }
+  .btn-primary {
+    background: var(--black);
+    color: var(--ivory);
+    padding: 16px 28px;
+    border-radius: 100px;
+    font-size: 13px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.25s;
+  }
+  .btn-primary:hover { background: var(--blue); }
+  .btn-primary svg { transition: transform 0.25s; }
+  .btn-primary:hover svg { transform: translateX(4px); }
+  .btn-link {
+    color: var(--black);
+    font-size: 13px;
+    font-weight: 500;
+    padding: 16px 6px;
+    border-bottom: 1px solid var(--black);
+    transition: all 0.2s;
+  }
+  .btn-link:hover { color: var(--blue); border-color: var(--blue); }
+
+  /* Vignette droite — formes organiques signature LIKE */
+  .hero-side {
+    position: relative;
+    aspect-ratio: 4/5;
+    background: var(--ivory);
+    overflow: hidden;
+    border-radius: 4px;
+    box-shadow: 0 30px 80px rgba(17,17,17,0.08);
+  }
+  .hero-side svg.shapes {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+  }
+  .hero-side .editorial {
+    position: absolute; inset: 0;
+    padding: 32px 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    z-index: 2;
+  }
+  .editorial-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+  .editorial-num {
+    font-family: var(--font-display);
+    font-size: 56px;
+    font-weight: 500;
+    line-height: 0.9;
+    color: var(--black);
+    font-variation-settings: 'opsz' 144;
+  }
+  .editorial-num span {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    color: var(--gray);
+    margin-top: 6px;
+  }
+  .editorial-meta {
+    text-align: right;
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gray);
+    line-height: 2;
+  }
+  .editorial-body {
+    background: var(--ivory);
+    padding: 14px 16px;
+    margin: -14px -16px;
+    border-top: 1px solid rgba(17,17,17,0.08);
+  }
+  .editorial-kicker {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 10px;
+  }
+  .editorial-title {
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.01em;
+    color: var(--black);
+    margin-bottom: 12px;
+    font-variation-settings: 'opsz' 144, 'SOFT' 30;
+  }
+  .editorial-author {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.14em;
+    color: var(--gray);
+    text-transform: uppercase;
+  }
+
+  /* ==========================================
+     SIGNATURE — Comprendre · Arbitrer · Transmettre
+     ========================================== */
+  .signature {
+    border-top: 1px solid var(--ivory-2);
+    border-bottom: 1px solid var(--ivory-2);
+    padding: 56px 0;
+    margin: 60px 0 0;
+  }
+  .signature-inner {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 0 40px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    align-items: start;
+  }
+  .verb {
+    display: flex;
+    align-items: baseline;
+    gap: 18px;
+  }
+  .verb-num {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--gray);
+    letter-spacing: 0.18em;
+  }
+  .verb-text {
+    font-family: var(--font-display);
+    font-size: 38px;
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -0.015em;
+    color: var(--black);
+    font-variation-settings: 'opsz' 144, 'SOFT' 50;
+  }
+  .verb:nth-child(1) .verb-text em { color: var(--blue); }
+  .verb:nth-child(2) .verb-text em { color: var(--orange); }
+  .verb:nth-child(3) .verb-text em { color: var(--green); }
+  .verb-text em {
+    font-style: italic;
+    font-weight: 300;
+    font-variation-settings: 'opsz' 144, 'SOFT' 100;
+  }
+  .verb-desc {
+    margin-top: 14px;
+    font-size: 14px;
+    color: var(--gray);
+    line-height: 1.6;
+    max-width: 280px;
+  }
+
+  /* ==========================================
+     SECTION — À LA UNE / dossier mis en avant
+     ========================================== */
+  .section {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 88px 40px;
+  }
+  .section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 48px;
+    border-bottom: 1px solid var(--ivory-2);
+    padding-bottom: 20px;
+  }
+  .section-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gray);
+    margin-bottom: 8px;
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: 44px;
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    font-variation-settings: 'opsz' 144, 'SOFT' 30;
+  }
+  .section-link {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gray);
+    transition: color 0.2s;
+  }
+  .section-link:hover { color: var(--black); }
+
+  /* Layout magazine asymétrique pour les piliers */
+  .pillars-grid {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 60px;
+  }
+  .pillar-feature {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .pillar-feature-img {
+    aspect-ratio: 16/10;
+    background: var(--ivory);
+    position: relative;
+    overflow: hidden;
+    border-radius: 4px;
+  }
+  .pillar-feature-img svg {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+  }
+  .pillar-feature-tag {
+    position: absolute;
+    top: 18px; left: 18px;
+    z-index: 2;
+    background: var(--ivory);
+    padding: 5px 11px;
+    border-radius: 100px;
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--black);
+  }
+  .pillar-feature-meta {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gray);
+    margin-bottom: 10px;
+  }
+  .pillar-feature-title {
+    font-family: var(--font-display);
+    font-size: clamp(36px, 4vw, 52px);
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -0.018em;
+    margin-bottom: 16px;
+    font-variation-settings: 'opsz' 144, 'SOFT' 30;
+    transition: color 0.25s;
+  }
+  .pillar-feature:hover .pillar-feature-title { color: var(--blue); }
+  .pillar-feature-deck {
+    font-size: 17px;
+    color: var(--gray);
+    line-height: 1.55;
+    max-width: 640px;
+    font-weight: 300;
+  }
+  .pillar-feature-author {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--lgray);
+    margin-top: 16px;
+  }
+
+  /* Liste articles secondaires */
+  .pillar-list {
+    display: flex;
+    flex-direction: column;
+  }
+  .pillar-item {
+    padding: 24px 0;
+    border-top: 1px solid var(--ivory-2);
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 20px;
+    align-items: start;
+    cursor: pointer;
+    transition: padding 0.25s;
+  }
+  .pillar-item:hover { padding-left: 8px; }
+  .pillar-item:first-child { border-top: none; padding-top: 0; }
+  .pillar-item:last-child { padding-bottom: 0; }
+  .pillar-item-num {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    color: var(--lgray);
+    padding-top: 4px;
+  }
+  .pillar-item-content {
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .pillar-item-cat {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+  .pillar-item-cat.allocation { color: var(--blue); }
+  .pillar-item-cat.private { color: var(--sky); }
+  .pillar-item-cat.actifs { color: var(--green); }
+  .pillar-item-cat.transmission { color: var(--orange); }
+  .pillar-item-cat.innovation { color: var(--pink); }
+  .pillar-item-cat.art { color: var(--gray); }
+  .pillar-item-title {
+    font-family: var(--font-display);
+    font-size: 19px;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.005em;
+    color: var(--black);
+    transition: color 0.2s;
+  }
+  .pillar-item:hover .pillar-item-title { color: var(--blue); }
+  .pillar-item-arrow {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    color: var(--lgray);
+    padding-top: 4px;
+    transition: transform 0.2s, color 0.2s;
+  }
+  .pillar-item:hover .pillar-item-arrow {
+    transform: translateX(4px);
+    color: var(--black);
+  }
+
+  /* ==========================================
+     SECTION — Lire pour comprendre (lead magnets)
+     ========================================== */
+  .guides {
+    background: var(--black);
+    color: var(--ivory);
+    margin-top: 0;
+    padding: 88px 0;
+  }
+  .guides .section {
+    padding: 0 40px;
+    max-width: 1320px;
+    margin: 0 auto;
+  }
+  .guides .section-head {
+    border-color: rgba(255,255,255,0.08);
+  }
+  .guides .section-label { color: rgba(255,255,255,0.75); }
+  .guides .section-title { color: var(--ivory); }
+  .guides .section-link { color: rgba(255,255,255,0.75); }
+  .guides .section-link:hover { color: var(--ivory); }
+
+  .guides-intro {
+    max-width: 720px;
+    margin-bottom: 56px;
+    font-size: 19px;
+    line-height: 1.5;
+    color: rgba(255,255,255,0.85);
+    font-weight: 300;
+  }
+
+  .guides-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: rgba(255,255,255,0.08);
+  }
+  .guide-card {
+    background: var(--black);
+    padding: 36px 32px;
+    transition: background 0.3s;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+  .guide-card:hover { background: #1a1a1a; }
+
+  .guide-cover {
+    aspect-ratio: 3/4;
+    margin-bottom: 28px;
+    background: var(--ivory);
+    position: relative;
+    overflow: hidden;
+    border-radius: 2px;
+    transform: rotate(-1.5deg);
+    box-shadow: 14px 14px 30px rgba(0,0,0,0.5);
+    transition: transform 0.4s;
+  }
+  .guide-card:nth-child(2) .guide-cover { transform: rotate(1deg); }
+  .guide-card:nth-child(3) .guide-cover { transform: rotate(-0.5deg); }
+  .guide-card:hover .guide-cover {
+    transform: rotate(0deg) scale(1.02);
+  }
+  .guide-cover svg {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+  }
+  .guide-cover-content {
+    position: absolute; inset: 0;
+    padding: 18px 20px;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .guide-cover-num {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    color: var(--gray);
+    text-transform: uppercase;
+  }
+  .guide-cover-title {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 500;
+    line-height: 0.95;
+    letter-spacing: -0.01em;
+    color: var(--black);
+    font-variation-settings: 'opsz' 144, 'SOFT' 30;
+  }
+  .guide-cover-foot {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 8px;
+    color: var(--gray);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .guide-meta {
+    display: flex;
+    gap: 14px;
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.82);
+    margin-bottom: 14px;
+  }
+  .guide-meta .pillar { color: var(--sky); }
+  .guide-title {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.005em;
+    color: var(--ivory);
+    margin-bottom: 12px;
+  }
+  .guide-deck {
+    font-size: 14px;
+    color: rgba(255,255,255,0.78);
+    line-height: 1.55;
+    margin-bottom: 22px;
+    font-weight: 300;
+  }
+  .guide-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ivory);
+    padding-bottom: 4px;
+    border-bottom: 1px solid var(--ivory);
+    transition: gap 0.2s;
+  }
+  .guide-card:hover .guide-cta { gap: 14px; }
+
+  /* ==========================================
+     SECTION — Le Cercle des Maisons
+     ========================================== */
+  .cercle {
+    background: var(--ivory);
+    padding: 88px 0;
+  }
+  .cercle .section {
+    padding: 0 40px;
+  }
+  .cercle-head {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    margin-bottom: 60px;
+    align-items: end;
+  }
+  .cercle-head .left h2 {
+    font-family: var(--font-display);
+    font-size: clamp(48px, 6vw, 78px);
+    font-weight: 400;
+    line-height: 0.96;
+    letter-spacing: -0.025em;
+    font-variation-settings: 'opsz' 144, 'SOFT' 30;
+  }
+  .cercle-head .left h2 em {
+    font-style: italic;
+    font-weight: 300;
+    color: var(--blue);
+    font-variation-settings: 'opsz' 144, 'SOFT' 100;
+  }
+  .cercle-head .right p {
+    font-size: 17px;
+    line-height: 1.55;
+    color: var(--gray);
+    font-weight: 300;
+    margin-bottom: 20px;
+  }
+  .cercle-stats {
+    display: flex;
+    gap: 36px;
+    padding-top: 18px;
+    border-top: 1px solid var(--ivory-2);
+  }
+  .cercle-stat {
+    display: flex; flex-direction: column;
+  }
+  .cercle-stat-num {
+    font-family: var(--font-display);
+    font-size: 42px;
+    font-weight: 500;
+    line-height: 1;
+    color: var(--black);
+    font-variation-settings: 'opsz' 144;
+  }
+  .cercle-stat-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gray);
+    margin-top: 6px;
+  }
+
+  /* Grille des Maisons en stickers organiques */
+  .maisons-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 18px;
+  }
+  .maison {
+    aspect-ratio: 1;
+    border-radius: 36%;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.35s ease;
+  }
+  .maison:hover { transform: scale(1.04) rotate(-2deg); }
+  .maison-content {
+    position: relative; z-index: 3;
+    text-align: center;
+    padding: 12px;
+  }
+  .maison-name {
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: -0.005em;
+    color: var(--black);
+    margin-bottom: 6px;
+  }
+  .maison-cat {
+    font-family: var(--font-mono);
+    font-size: 7px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--black);
+    opacity: 0.55;
+  }
+  .maison.fondatrice {
+    box-shadow: inset 0 0 0 2px var(--black);
+  }
+  .maison.fondatrice::after {
+    content: 'F';
+    position: absolute;
+    top: 14px; right: 14px;
+    width: 18px; height: 18px;
+    background: var(--black);
+    color: var(--ivory);
+    border-radius: 50%;
+    font-family: var(--font-mono);
+    font-size: 9px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 4;
+  }
+
+  /* Couleurs des maisons par famille (palette charte v4) */
+  .maison.banque { background: rgba(26, 70, 200, 0.18); }
+  .maison.gestion { background: rgba(36, 170, 221, 0.22); }
+  .maison.specialise { background: rgba(61, 170, 61, 0.22); }
+  .maison.wealthtech { background: rgba(238, 34, 153, 0.18); }
+  .maison.assurance { background: rgba(240, 120, 32, 0.22); }
+  .maison.avocats { background: rgba(17, 17, 17, 0.10); }
+  .maison.fiduciaire { background: rgba(136, 133, 128, 0.22); }
+  .maison.culturel { background: rgba(36, 170, 221, 0.18); }
+
+  /* ==========================================
+     SECTION — Newsletter / signal
+     ========================================== */
+  .newsletter {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 88px 40px;
+  }
+  .newsletter-inner {
+    background: var(--black);
+    color: var(--ivory);
+    border-radius: 8px;
+    padding: 64px 56px;
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 60px;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .newsletter-inner svg.bg-shapes {
+    position: absolute;
+    top: -50px; right: -50px;
+    width: 460px; height: 460px;
+    opacity: 0.6;
+  }
+  .newsletter-content { position: relative; z-index: 2; }
+  .newsletter-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.75);
+    margin-bottom: 14px;
+  }
+  .newsletter-title {
+    font-family: var(--font-display);
+    font-size: clamp(36px, 4vw, 52px);
+    font-weight: 400;
+    line-height: 0.98;
+    letter-spacing: -0.02em;
+    margin-bottom: 18px;
+    font-variation-settings: 'opsz' 144, 'SOFT' 30;
+  }
+  .newsletter-title em {
+    font-style: italic;
+    font-weight: 300;
+    color: var(--sky);
+    font-variation-settings: 'opsz' 144, 'SOFT' 100;
+  }
+  .newsletter-deck {
+    font-size: 16px;
+    color: rgba(255,255,255,0.82);
+    line-height: 1.55;
+    max-width: 460px;
+    font-weight: 300;
+  }
+  .newsletter-form {
+    position: relative; z-index: 2;
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .newsletter-form .input-row {
+    display: flex;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 100px;
+    padding: 4px;
+    transition: border-color 0.2s;
+  }
+  .newsletter-form .input-row:focus-within {
+    border-color: var(--sky);
+  }
+  .newsletter-form input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: var(--ivory);
+    padding: 14px 22px;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+  }
+  .newsletter-form input::placeholder { color: rgba(255,255,255,0.55); }
+  .newsletter-form button {
+    background: var(--ivory);
+    color: var(--black);
+    border: none;
+    padding: 12px 22px;
+    border-radius: 100px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .newsletter-form button:hover {
+    background: var(--sky);
+    color: var(--black);
+  }
+  .newsletter-disclaimer {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: rgba(255,255,255,0.6);
+    letter-spacing: 0.06em;
+  }
+
+  /* ==========================================
+     FOOTER
+     ========================================== */
+  footer {
+    background: var(--ivory);
+    border-top: 1px solid var(--ivory-2);
+    padding: 64px 0 28px;
+  }
+  .footer-inner {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 0 40px;
+  }
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 60px;
+    padding-bottom: 56px;
+    border-bottom: 1px solid var(--ivory-2);
+  }
+  .footer-brand .logo { margin-bottom: 18px; }
+  .footer-brand p {
+    color: var(--gray);
+    font-size: 14px;
+    max-width: 380px;
+    line-height: 1.55;
+    font-weight: 300;
+  }
+  .footer-col h4 {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gray);
+    margin-bottom: 18px;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col li { margin-bottom: 12px; font-size: 14px; }
+  .footer-col li a { color: var(--black); transition: color 0.2s; }
+  .footer-col li a:hover { color: var(--blue); }
+  .footer-bottom {
+    padding-top: 24px;
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gray);
+  }
+
+  /* ==========================================
+     ANIMATIONS — apparition échelonnée
+     ========================================== */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero > * { animation: fadeUp 0.7s both; }
+  .hero-grid > *:nth-child(1) { animation-delay: 0.1s; animation: fadeUp 0.8s both; }
+  .hero-grid > *:nth-child(2) { animation-delay: 0.25s; animation: fadeUp 0.8s both; }
+
+  /* Reveal on scroll */
+  .rv { opacity: 0; transform: translateY(20px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .rv.on { opacity: 1; transform: none; }
+
+  /* ==========================================
+     RESPONSIVE
+     ========================================== */
+  @media (max-width: 1100px) {
+    .header-inner { grid-template-columns: auto 1fr; }
+    nav.primary { display: none; }
+    .hero-grid { grid-template-columns: 1fr; }
+    .pillars-grid { grid-template-columns: 1fr; }
+    .signature-inner { grid-template-columns: 1fr; gap: 28px; }
+    .guides-grid { grid-template-columns: 1fr; }
+    .maisons-grid { grid-template-columns: repeat(4, 1fr); }
+    .cercle-head { grid-template-columns: 1fr; gap: 32px; }
+    .newsletter-inner { grid-template-columns: 1fr; padding: 40px 32px; gap: 32px; }
+    .footer-top { grid-template-columns: 1fr 1fr; gap: 32px; }
+  }
+  @media (max-width: 640px) {
+    .hero { padding: 48px 24px; }
+    .section { padding: 56px 24px; }
+    .header-inner { padding: 16px 24px; }
+    .footer-inner { padding: 0 24px; }
+    .maisons-grid { grid-template-columns: repeat(3, 1fr); }
+    .footer-bottom { flex-direction: column; gap: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Bandeau -->
+<div class="ribbon">
+  <div class="ribbon-inner">
+    <div class="left">Un projet SPHERE · Le média patrimonial suisse</div>
+    <div class="right">
+      <span class="live-pill"><span class="live-dot"></span>Édition vivante · MAJ aujourd'hui</span>
+      <a href="#">Le Cercle</a>
+      <a href="#">Espace partenaire</a>
+    </div>
+  </div>
+</div>
+
+<!-- Header -->
+<header class="site">
+  <div class="header-inner">
+    <a href="/" class="logo">
+      <span class="like">LIKE</span>
+      <span class="dot"></span>
+      <span class="finance">FINANCE</span>
+    </a>
+    <nav class="primary">
+      <a href="#" class="active">À la une</a>
+      <a href="#">Allocation</a>
+      <a href="#">Private Markets</a>
+      <a href="#">Transmission</a>
+      <a href="#">Innovation</a>
+      <a href="#">Le Cercle</a>
+      <a href="#">Guides</a>
+    </nav>
+    <div class="header-actions">
+      <div class="lang">
+        <a href="#" class="active">FR</a>
+        <a href="#">DE</a>
+        <a href="#">EN</a>
+        <a href="#">IT</a>
+      </div>
+      <a href="#" class="btn-newsletter">S'abonner</a>
+    </div>
+  </div>
+</header>
+
+<!-- ====== HERO ====== -->
+<section class="hero">
+  <div class="hero-grid">
+    <!-- Bloc gauche : titre éditorial -->
+    <div class="hero-left">
+      <div class="hero-meta">
+        <span class="pillar">Édition N°1</span>
+        <span class="sep">/</span>
+        <span>Lancement · Q4 2026</span>
+        <span class="sep">/</span>
+        <span>Suisse</span>
+      </div>
+      <h1 class="hero-title">
+        Comprendre.<br>
+        <em>Arbitrer.</em><br>
+        Transmettre.
+      </h1>
+      <p class="hero-deck">
+        Le média patrimonial suisse pour celles et ceux qui veulent comprendre
+        les mécanismes avant de déléguer les décisions. Un cercle restreint
+        de Maisons sélectionnées. Aucun contenu sponsorisé. Une seule promesse :
+        la finance qui donne envie de s'y mettre.
+      </p>
+      <div class="hero-cta">
+        <a href="#" class="btn-primary">
+          Découvrir le projet
+          <svg width="18" height="12" viewBox="0 0 18 12" fill="none">
+            <path d="M1 6h16M11 1l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </a>
+        <a href="#" class="btn-link">Lire le manifeste</a>
+      </div>
+    </div>
+
+    <!-- Bloc droit : couverture éditoriale signature -->
+    <div class="hero-side">
+      <svg class="shapes" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+        <rect x="160" y="-80" width="280" height="240" rx="100" fill="#1A46C8" opacity="0.85" transform="rotate(-12 300 60)"/>
+        <rect x="240" y="-30" width="220" height="200" rx="80" fill="#24AADD" opacity="0.78" transform="rotate(7 350 70)"/>
+        <rect x="80" y="100" width="260" height="220" rx="90" fill="#3DAA3D" opacity="0.72" transform="rotate(-6 210 210)"/>
+        <rect x="200" y="180" width="240" height="200" rx="86" fill="#F07820" opacity="0.70" transform="rotate(5 320 280)"/>
+      </svg>
+      <div class="editorial">
+        <div class="editorial-header">
+          <div class="editorial-num">
+            01
+            <span>Édition · 2026</span>
+          </div>
+          <div class="editorial-meta">
+            FR · DE · EN · IT<br>
+            CH · 100%<br>
+            Indépendant
+          </div>
+        </div>
+        <div class="editorial-body">
+          <div class="editorial-kicker">À la une · Transmission</div>
+          <h3 class="editorial-title">Quand la prochaine génération<br>refuse l'héritage tel quel</h3>
+          <div class="editorial-author">Claire Bonnard · 11 min de lecture</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== SIGNATURE éditoriale ====== -->
+<section class="signature">
+  <div class="signature-inner">
+    <div class="verb rv">
+      <span class="verb-num">01</span>
+      <div>
+        <div class="verb-text"><em>Comprendre</em></div>
+        <p class="verb-desc">Les mécanismes patrimoniaux expliqués sans jargon. Pour décider en connaissance de cause.</p>
+      </div>
+    </div>
+    <div class="verb rv">
+      <span class="verb-num">02</span>
+      <div>
+        <div class="verb-text"><em>Arbitrer</em></div>
+        <p class="verb-desc">Des cadres d'analyse pour faire les bons choix entre allocation, liquidité, risque et durée.</p>
+      </div>
+    </div>
+    <div class="verb rv">
+      <span class="verb-num">03</span>
+      <div>
+        <div class="verb-text"><em>Transmettre</em></div>
+        <p class="verb-desc">La gouvernance familiale, la fiscalité, la next-gen. Préparer ce qui dépassera nos décisions.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== À LA UNE / DOSSIERS PHARES ====== -->
+<section class="section">
+  <div class="section-head rv">
+    <div>
+      <div class="section-label">À la une · Sélection éditoriale</div>
+      <h2 class="section-title">Les six piliers</h2>
+    </div>
+    <a href="#" class="section-link">Toute la rédaction →</a>
+  </div>
+
+  <div class="pillars-grid">
+    <!-- Article phare -->
+    <article class="pillar-feature rv">
+      <div class="pillar-feature-img">
+        <span class="pillar-feature-tag">Private Markets</span>
+        <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+          <rect x="500" y="-60" width="380" height="320" rx="120" fill="#1A46C8" opacity="0.86" transform="rotate(-10 690 100)"/>
+          <rect x="600" y="20" width="340" height="280" rx="110" fill="#24AADD" opacity="0.75" transform="rotate(6 770 160)"/>
+          <rect x="380" y="220" width="380" height="320" rx="120" fill="#3DAA3D" opacity="0.78" transform="rotate(-5 570 380)"/>
+          <rect x="540" y="280" width="340" height="280" rx="110" fill="#F07820" opacity="0.72" transform="rotate(7 710 420)"/>
+        </svg>
+      </div>
+      <div>
+        <div class="pillar-feature-meta">14 oct. · Dossier · 22 min</div>
+        <h3 class="pillar-feature-title">Comprendre les evergreen funds, sans le jargon</h3>
+        <p class="pillar-feature-deck">
+          Promesse de liquidité, accès continu, frais récurrents : la nouvelle génération
+          de fonds privés ouvre les private markets aux investisseurs non institutionnels.
+          À quel prix, sous quelles conditions, avec quels arbitrages réels ?
+        </p>
+        <div class="pillar-feature-author">par Marc Lévy · avec LGT Capital Partners</div>
+      </div>
+    </article>
+
+    <!-- Liste articles secondaires -->
+    <div class="pillar-list rv">
+      <a class="pillar-item" href="#">
+        <div class="pillar-item-num">01</div>
+        <div class="pillar-item-content">
+          <div class="pillar-item-cat allocation">Allocation</div>
+          <div class="pillar-item-title">Le mythe de la diversification : ce qu'elle fait vraiment, ce qu'elle ne fait pas</div>
+        </div>
+        <div class="pillar-item-arrow">→</div>
+      </a>
+      <a class="pillar-item" href="#">
+        <div class="pillar-item-num">02</div>
+        <div class="pillar-item-content">
+          <div class="pillar-item-cat actifs">Actifs réels</div>
+          <div class="pillar-item-title">L'immobilier prime suisse en 2026 : panorama et signaux faibles</div>
+        </div>
+        <div class="pillar-item-arrow">→</div>
+      </a>
+      <a class="pillar-item" href="#">
+        <div class="pillar-item-num">03</div>
+        <div class="pillar-item-content">
+          <div class="pillar-item-cat transmission">Transmission</div>
+          <div class="pillar-item-title">Ces familles qui réécrivent leur charte : pourquoi, comment, à quel prix</div>
+        </div>
+        <div class="pillar-item-arrow">→</div>
+      </a>
+      <a class="pillar-item" href="#">
+        <div class="pillar-item-num">04</div>
+        <div class="pillar-item-content">
+          <div class="pillar-item-cat innovation">Innovation</div>
+          <div class="pillar-item-title">Tokenisation : la promesse, la réalité, les pièges. État de l'art 2026</div>
+        </div>
+        <div class="pillar-item-arrow">→</div>
+      </a>
+      <a class="pillar-item" href="#">
+        <div class="pillar-item-num">05</div>
+        <div class="pillar-item-content">
+          <div class="pillar-item-cat art">Art & culture</div>
+          <div class="pillar-item-title">Investir dans l'art : ce que les ventes Genève 2026 révèlent du marché</div>
+        </div>
+        <div class="pillar-item-arrow">→</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ====== LIRE POUR COMPRENDRE / GUIDES ====== -->
+<section class="guides">
+  <div class="section">
+    <div class="section-head rv">
+      <div>
+        <div class="section-label">Bibliothèque LIKE · Format long</div>
+        <h2 class="section-title">Lire pour comprendre.</h2>
+      </div>
+      <a href="#" class="section-link">Voir tous les guides →</a>
+    </div>
+
+    <p class="guides-intro rv">
+      Des guides longs, fouillés, pédagogiques. Conçus pour s'asseoir une heure
+      dans un fauteuil et en sortir avec un cadre clair. Téléchargement libre,
+      conservation pour la vie.
+    </p>
+
+    <div class="guides-grid">
+      <!-- Guide 1 -->
+      <article class="guide-card rv">
+        <div class="guide-cover">
+          <svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+            <rect x="100" y="-40" width="220" height="200" rx="76" fill="#1A46C8" opacity="0.85" transform="rotate(-10 210 60)"/>
+            <rect x="180" y="20" width="180" height="170" rx="64" fill="#24AADD" opacity="0.72" transform="rotate(8 270 100)"/>
+            <rect x="40" y="180" width="220" height="200" rx="76" fill="#3DAA3D" opacity="0.74" transform="rotate(-5 150 280)"/>
+          </svg>
+          <div class="guide-cover-content">
+            <div class="guide-cover-num">Guide N°01 · LIKE</div>
+            <div>
+              <div class="guide-cover-title">Comprendre les evergreen funds<br><span style="font-size:14px;font-weight:400;letter-spacing:0;">en douze questions.</span></div>
+              <div class="guide-cover-foot" style="margin-top:14px;">
+                <span>24 pages</span>
+                <span>FR · DE · EN</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="guide-meta">
+          <span class="pillar">Private Markets</span>
+          <span>24 pages</span>
+        </div>
+        <h3 class="guide-title">Comprendre les evergreen funds en douze questions</h3>
+        <p class="guide-deck">
+          Mécanique, frais, liquidité, due diligence. Le cadre complet pour aborder
+          la nouvelle génération de fonds privés.
+        </p>
+        <span class="guide-cta">Télécharger →</span>
+      </article>
+
+      <!-- Guide 2 -->
+      <article class="guide-card rv">
+        <div class="guide-cover">
+          <svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+            <rect x="-40" y="40" width="240" height="220" rx="84" fill="#F07820" opacity="0.82" transform="rotate(-8 80 150)"/>
+            <rect x="100" y="120" width="220" height="200" rx="76" fill="#EE2299" opacity="0.70" transform="rotate(6 210 220)"/>
+            <rect x="60" y="240" width="200" height="180" rx="68" fill="#1A46C8" opacity="0.70" transform="rotate(-4 160 330)"/>
+          </svg>
+          <div class="guide-cover-content">
+            <div class="guide-cover-num">Guide N°02 · LIKE</div>
+            <div>
+              <div class="guide-cover-title">Structurer la transmission<br><span style="font-size:14px;font-weight:400;letter-spacing:0;">d'une entreprise familiale.</span></div>
+              <div class="guide-cover-foot" style="margin-top:14px;">
+                <span>28 pages</span>
+                <span>FR · DE · EN</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="guide-meta">
+          <span class="pillar" style="color:var(--orange);">Transmission</span>
+          <span>28 pages</span>
+        </div>
+        <h3 class="guide-title">Structurer la transmission d'une entreprise familiale</h3>
+        <p class="guide-deck">
+          Gouvernance, fiscalité, next-gen, calendrier. Une méthode complète pour
+          préparer l'étape la plus délicate de la vie patrimoniale.
+        </p>
+        <span class="guide-cta">Télécharger →</span>
+      </article>
+
+      <!-- Guide 3 -->
+      <article class="guide-card rv">
+        <div class="guide-cover">
+          <svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+            <rect x="120" y="-30" width="200" height="200" rx="74" fill="#3DAA3D" opacity="0.85" transform="rotate(-7 220 70)"/>
+            <rect x="-10" y="100" width="220" height="200" rx="78" fill="#1A46C8" opacity="0.78" transform="rotate(10 100 200)"/>
+            <rect x="140" y="220" width="200" height="180" rx="68" fill="#24AADD" opacity="0.72" transform="rotate(-5 240 310)"/>
+          </svg>
+          <div class="guide-cover-content">
+            <div class="guide-cover-num">Guide N°03 · LIKE</div>
+            <div>
+              <div class="guide-cover-title">Allocation patrimoniale<br><span style="font-size:14px;font-weight:400;letter-spacing:0;">les cadres pour décider.</span></div>
+              <div class="guide-cover-foot" style="margin-top:14px;">
+                <span>20 pages</span>
+                <span>FR · DE · EN</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="guide-meta">
+          <span class="pillar" style="color:var(--green);">Allocation</span>
+          <span>20 pages</span>
+        </div>
+        <h3 class="guide-title">Allocation patrimoniale : les cadres pour décider</h3>
+        <p class="guide-deck">
+          Risque, liquidité, horizon, scénarios. Les cinq cadres qui structurent
+          toute décision d'allocation, expliqués simplement.
+        </p>
+        <span class="guide-cta">Télécharger →</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ====== LE CERCLE DES MAISONS ====== -->
+<section class="cercle">
+  <div class="section">
+    <div class="cercle-head">
+      <div class="left rv">
+        <div class="section-label">Notre singularité</div>
+        <h2>
+          Le Cercle<br>
+          des <em>Maisons</em>.
+        </h2>
+      </div>
+      <div class="right rv">
+        <p>
+          Plutôt que de la publicité, un cercle restreint de Maisons sélectionnées
+          pour leur expertise, leur sérieux et leur engagement de long terme. Aucune
+          n'a de droit de regard sur l'éditorial. Toutes contribuent à l'autorité
+          du média.
+        </p>
+        <div class="cercle-stats">
+          <div class="cercle-stat">
+            <div class="cercle-stat-num">14</div>
+            <div class="cercle-stat-label">Maisons fondatrices</div>
+          </div>
+          <div class="cercle-stat">
+            <div class="cercle-stat-num">8</div>
+            <div class="cercle-stat-label">Familles d'activité</div>
+          </div>
+          <div class="cercle-stat">
+            <div class="cercle-stat-num">0</div>
+            <div class="cercle-stat-label">Contenu sponsorisé</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="maisons-grid">
+      <div class="maison banque fondatrice rv">
+        <div class="maison-content">
+          <div class="maison-name">Pictet</div>
+          <div class="maison-cat">Banque privée</div>
+        </div>
+      </div>
+      <div class="maison banque fondatrice rv">
+        <div class="maison-content">
+          <div class="maison-name">Lombard Odier</div>
+          <div class="maison-cat">Banque privée</div>
+        </div>
+      </div>
+      <div class="maison specialise fondatrice rv">
+        <div class="maison-content">
+          <div class="maison-name">Partners Group</div>
+          <div class="maison-cat">Private Equity</div>
+        </div>
+      </div>
+      <div class="maison assurance fondatrice rv">
+        <div class="maison-content">
+          <div class="maison-name">Swiss Life</div>
+          <div class="maison-cat">Assurance patrimoine</div>
+        </div>
+      </div>
+      <div class="maison avocats rv">
+        <div class="maison-content">
+          <div class="maison-name">Lenz & Staehelin</div>
+          <div class="maison-cat">Avocats fiscalistes</div>
+        </div>
+      </div>
+      <div class="maison wealthtech rv">
+        <div class="maison-content">
+          <div class="maison-name">Sygnum</div>
+          <div class="maison-cat">Wealthtech</div>
+        </div>
+      </div>
+      <div class="maison gestion rv">
+        <div class="maison-content">
+          <div class="maison-name">Forum Finance</div>
+          <div class="maison-cat">Gestion indép.</div>
+        </div>
+      </div>
+      <div class="maison specialise rv">
+        <div class="maison-content">
+          <div class="maison-name">LGT Capital</div>
+          <div class="maison-cat">Secondaries PE</div>
+        </div>
+      </div>
+      <div class="maison culturel rv">
+        <div class="maison-content">
+          <div class="maison-name">Christie's</div>
+          <div class="maison-cat">Capital culturel</div>
+        </div>
+      </div>
+      <div class="maison fiduciaire rv">
+        <div class="maison-content">
+          <div class="maison-name">Marcuard</div>
+          <div class="maison-cat">Multi-family office</div>
+        </div>
+      </div>
+      <div class="maison wealthtech rv">
+        <div class="maison-content">
+          <div class="maison-name">Taurus</div>
+          <div class="maison-cat">Tokenisation</div>
+        </div>
+      </div>
+      <div class="maison specialise rv">
+        <div class="maison-content">
+          <div class="maison-name">Swiss Life AM</div>
+          <div class="maison-cat">Immobilier prime</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== NEWSLETTER ====== -->
+<section class="newsletter">
+  <div class="newsletter-inner">
+    <svg class="bg-shapes" viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+      <rect x="100" y="-20" width="300" height="240" rx="100" fill="#24AADD" opacity="0.55" transform="rotate(-10 250 100)"/>
+      <rect x="180" y="80" width="280" height="240" rx="96" fill="#1A46C8" opacity="0.55" transform="rotate(8 320 200)"/>
+      <rect x="60" y="240" width="280" height="220" rx="96" fill="#3DAA3D" opacity="0.45" transform="rotate(-5 200 350)"/>
+    </svg>
+    <div class="newsletter-content">
+      <div class="newsletter-label">La Lettre LIKE · Hebdo · Curation patrimoniale</div>
+      <h3 class="newsletter-title">
+        Une lettre par<br>
+        <em>semaine.</em> Pas plus.
+      </h3>
+      <p class="newsletter-deck">
+        Trois signaux patrimoniaux choisis avec soin, un grand format de la rédaction,
+        une voix d'une Maison. Le vendredi matin, dans votre boîte. Désinscription
+        en un clic.
+      </p>
+    </div>
+    <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Merci ! Confirmation envoyée par email.');">
+      <div class="input-row">
+        <input type="email" placeholder="votre@email.ch" required>
+        <button type="submit">S'abonner</button>
+      </div>
+      <div class="newsletter-disclaimer">
+        En vous inscrivant, vous acceptez la politique de confidentialité de LIKE FINANCE.
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- ====== FOOTER ====== -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="/" class="logo">
+          <span class="like">LIKE</span>
+          <span class="dot"></span>
+          <span class="finance">FINANCE</span>
+        </a>
+        <p>
+          Le média patrimonial suisse. Un projet SPHERE.
+          Indépendant. Multilingue. Sans contenu sponsorisé.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Éditorial</h4>
+        <ul>
+          <li><a href="#">À la une</a></li>
+          <li><a href="#">Tous les piliers</a></li>
+          <li><a href="#">Guides</a></li>
+          <li><a href="#">La Lettre LIKE</a></li>
+          <li><a href="#">Webinaires</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Le Cercle</h4>
+        <ul>
+          <li><a href="#">Maisons partenaires</a></li>
+          <li><a href="#">Devenir Maison</a></li>
+          <li><a href="#">Charte éditoriale</a></li>
+          <li><a href="#">Espace partenaire</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Maison</h4>
+        <ul>
+          <li><a href="#">À propos</a></li>
+          <li><a href="#">Contact</a></li>
+          <li><a href="#">Mentions légales</a></li>
+          <li><a href="#">Confidentialité</a></li>
+          <li><a href="#">SPHERE</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 LIKE FINANCE · Tous droits réservés</span>
+      <span>Suisse · FR · DE · EN · IT</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Reveal on scroll, simple
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('on'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
